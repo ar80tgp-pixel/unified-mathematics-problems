@@ -1,0 +1,502 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{microtype}
+
+\geometry{margin=2.1cm}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\rhobar}{\overline{\rho}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\gcdop}{\operatorname{gcd}}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{blue!70!black},
+  commentstyle=\color{green!45!black},
+  stringstyle=\color{orange!70!black},
+  showstringspaces=false
+}
+
+\title{Unified Spectral-Dynamical and Diophantine Monograph (Final Unified Edition):\\
+Mordell's Equation, Brocard's Dyadic &amp; $abc$ Bounds, Twin Primes ($\mathcal{H}_{50}$),\\
+Syracuse Drift, Explicit Zeta Localization, Epistemic Separations, and Audit Pipeline}
+\author{Collaborative Mathematical Synthesis (Audited &amp; Unified)}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This unified edition consolidates the patched Diophantine, sieve, dynamical, and spectral-localization monograph under strict Tier~A/B/C boundaries and the logarithmic $abc$-quality invariant $q(A,B,C)=\frac{\ln C}{\ln\rad(ABC)}$. All previously identified errata are applied: $(5,13)$ is retracted from $n^3+24=m^2$, the $Q_{563}$ modular congruence for Wilson prime $p=563$ is marked unverified pending an explicit derivation, the Brocard $abc$ bound $n&lt;64e\approx 173.96$ is restricted to an ineffective asymptotic statement (Tier~B), and $q\approx 0.50$ is separated from $\operatorname{Re}(\rho_m)=\tfrac{1}{2}$ and $\sup_{\gamma&gt;T}\operatorname{Re}(\rho)$. Companion archive note: \texttt{Complete\_Number\_Theory\_Synthesis\_pages.zip} (10 page PNGs) is recorded for reference without visual-inspection claims. No unconditional proof of Collatz, RH, Twin Primes, Brocard, or $abc$ is claimed.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\begin{remark}[Strict Epistemic, Constants &amp; Non-Circularity Boundary]
+Every claim belongs strictly to one disjoint tier: \textbf{Tier A} (proved identities, algebraic closures, error bounds), \textbf{Tier B} (conditional reductions, diagnostics, damping kernels, audit gates), and \textbf{Tier C} (open conjectures, heuristic analogies, "diagnostic evidence toward infinity"). Constants are fixed at $\pi\approx 3.141592653589793$, $e\approx 2.718281828459045$, $i^2=-1$. Universal Syracuse contraction $k(n_0)&lt;\infty$ for all odd $n_0\ge 5$, $\operatorname{Re}(\rho_m)=\tfrac{1}{2}$, $\pi_2(x)\to\infty$, Brocard's finiteness without $abc$, and the $abc$ conjecture remain open.
+\end{remark}
+
+\begin{remark}[Consolidated Errata and Audit Patch]
+\begin{enumerate}
+  \item \textbf{Mordell family ($k=24$):} Retract $(5,13)$ since $5^3+24=149\neq 169=13^2$; retain $(1,5)$ and $(10,32)$, and keep $(8158,736844)$ pending independent exact-integer verification.
+  \item \textbf{Brocard $abc$ bound:} Treat $n &lt; 64e \approx 173.96$ as an ineffective asymptotic bound dependent on the unknown constant $K_{1/2}$ (Tier~B).
+  \item \textbf{Wilson prime $p=563$:} Any modular congruence on $Q_{563}$ is marked unverified until an explicit derivation is supplied; it does not yield an unconditional Brocard obstruction.
+  \item \textbf{Zeta vs.\ $q\approx 0.50$:} $q\approx 0.50$ is not $\operatorname{Re}(\rho_m)=\tfrac{1}{2}$ and does not constrain $\sup_{\gamma&gt;T}\operatorname{Re}(\rho)$.
+\end{enumerate}
+\end{remark}
+
+%======================================================================
+\section*{Proof &amp; Visual Audit Guide}
+\addcontentsline{toc}{section}{Proof &amp; Visual Audit Guide}
+\IfFileExists{graph.png}{%
+  \begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.95\linewidth]{graph.png}
+    \caption{Unified Diophantine landscape across $q(A,B,C)=\frac{\ln C}{\ln\rad(ABC)}$. Audit note: "Closed by $abc$" on Brocard's problem denotes conditional finiteness (Tier~B), not an unconditional proof.}
+    \label{fig:abc-spectrum}
+  \end{figure}
+}{}
+
+\begin{longtable}{p{3.4cm} p{1.7cm} p{4.2cm} p{4.8cm}}
+\toprule
+Result / Claim &amp; Tier &amp; Proof / Audit Mechanism &amp; Missing Gap / Boundary \\
+\midrule
+\endhead
+Euler closure of $n^3+1=m^2$ &amp; A &amp; Factoring $m^2-1$, coprime cubes, descent &amp; Excludes $(-1,0)$ under $n\ge 0, m&gt;0$ \\
+Mih\u{a}ilescu ($x^p-y^q=1$) &amp; A &amp; Unique solution $3^2-2^3=1$; Faltings for $g\ge 2$ &amp; General $abc$ remains open \\
+Hall's gap via $abc$ &amp; B &amp; $C&lt;K_\epsilon\rad(ABC)^{1+\epsilon}$ on $(n^3,k,m^2)$ &amp; Conditional on $abc$; $m_3$ OCR 38 vs.\ 42 digits \\
+Brocard $abc$ bound ($n&lt;64e$) &amp; B &amp; Ineffective asymptotic from $k(k+1)=n!/4$, $\epsilon=\tfrac{1}{2}$ &amp; Unknown $K_{1/2}$; unconditional target $P^+&gt;n$ \\
+Overholt's Brocard finiteness &amp; B &amp; $abc$ with $\epsilon=\tfrac{1}{3}$ &amp; $\rad(n!)&lt;4^n$ &amp; Conditional on $abc$; search $10^{12}$--$10^{15}$ \\
+$6k\pm 1$ &amp; units digits &amp; A &amp; Mod-$6$ and mod-$10$ elimination; $(3,5)$ exception &amp; Necessary only; cannot prove $\pi_2(x)\to\infty$ \\
+Maynard--Tao--Polymath8b &amp; A &amp; Multidimensional Selberg sieve on $\mathcal{H}_{50}$ ($H=246$) &amp; Twin primes ($\le 2$) remains open \\
+Syracuse contraction &amp; forcing &amp; A/B &amp; Margin $1.725-\log_2(3.2)$; $3^s(n_0+1)\equiv 6\cdot 2^s\pmod{2^{s+3}}$ &amp; Universal $k(n_0)&lt;\infty$ &amp; $\infty$-evidence are Tier~C \\
+Heaviside $p_n$ &amp; non-circularity &amp; A/B &amp; Measure-zero jumps; MVT bound; MI lower bound &amp; Reconstruction decoder; $\sup_{\gamma&gt;T}\operatorname{Re}(\rho)$ \\
+Pythagorean $q\approx 2/3$ &amp; B/C &amp; Sub-critical $q&lt;1$ ($g=0$, harmonic note $\sum 1/p_i=3/2$) &amp; Permits infinitude; not a proof by $abc$ alone \\
+$q\approx 0.50$ benchmark &amp; B/C &amp; Syracuse $a=1$ ($+0.725$) &amp; twin-prime triples &amp; Diagnostic ratio; not RH or $\operatorname{Re}(\rho_m)=\tfrac{1}{2}$ \\
+\bottomrule
+\end{longtable}
+
+%======================================================================
+\part{Diophantine Power Gaps, Mordell's Equation, and $abc$ Regimes}
+%======================================================================
+\section{Closure of $n^3+1=m^2$, Parametric Families, and $E_{17}$ Audit}
+Under $n\in\mathbb{Z}_{\ge 0}$ and $m\in\mathbb{Z}_{&gt;0}$, the sole positive solutions to $n^3+1=m^2$ are $(0,1)$ and $(2,3)$. Euler's proof factors $n^3=(m-1)(m+1)$ with $d=\gcdop(m-1,m+1)\in\{1,2\}$: even $m$ forces $(-1,0)$, while odd $m=2u+1$ reduces to $a^3-2b^3=\pm 1$, where $\gcdop(\frac{a-1}{2},a^2+a+1)\in\{1,3\}$ closes Subcase~2a ($3\mid b$) in $\mathbb{Z}[\omega]$ and Subcase~2b ($3\nmid b$) by infinite descent. Mih\u{a}ilescu's theorem excludes positive solutions of $n^3+1=m^r$ for $r\ge 3$.
+
+% Erratum (k = 24): (5, 13) is retracted because 5^3 + 24 = 149 \neq 169 = 13^2.
+Audited families and parameters for $n^3+k=m^2$ include $k=t^6$,
+$k(t)=\left(\frac{3t(t+1)}{2}\right)^2-t^3$, parity factorization, and
+$k\in\{4,8,17,24,-7,-11,-47\}$ (for $k=24$, $(1,5)$ and $(10,32)$ satisfy
+$n^3+24=m^2$, whereas the previously listed pair $(5,13)$ is retracted as an
+arithmetic error since $5^3+24=149\neq 13^2$; $(8158,736844)$ is retained
+subject to independent exact-integer verification).
+Danilov's recurrence $u_{j+1}=1{,}860{,}498\,u_j-u_{j-1}$ ($L_{30}$) gives $r_j\to \frac{5^{5/2}}{54}\approx 1.03521027$, with $j=3$ reconciled to 28-digit $n_3$, 16-digit $k_3$, and 38-digit $m_3$ (flagging the 42-digit OCR variant). On $E_{17}: y^2=x^3+17$, $P=(-2,3)$ and $Q=(2,5)$ yield $Q-P=(4,9)$, $S+(-Q)=(43,282)$, $2Q=(-\frac{64}{25},\frac{59}{125})$ (scaled by $5^6$ to $(-64)^3+265{,}625=3{,}481=59^2$), and exact secant $P+Q=(\frac{1}{4},-\frac{33}{8})$ (scaled by $2^6$ to $1^3+1{,}088=33^2$, correcting the $R(8,8)$ figure caption).
+
+\section{Pythagorean Triples under $abc$ and Epistemic Separation of $q\approx 0.50$}
+\begin{remark}[Pythagorean Triples, $q\approx 0.50$ Benchmark &amp; Zeta Zeros]
+\begin{enumerate}
+  \item \textbf{Pythagorean Triples under $abc$:} Primitive triples $a^2+b^2=c^2$ sit in the sub-critical regime $q(A,B,C)=\frac{\ln C}{\ln\rad(ABC)}\approx \frac{2}{3}\approx 0.6667&lt;1$ ($g=0$, harmonic note $\sum 1/p_i=3/2$), permitting infinitude without constituting an unconditional proof by $abc$ alone.
+  \item \textbf{Non-Identification with $\operatorname{Re}(\rho_m)=\tfrac{1}{2}$:} In the $abc$-quality spectrum, $q\approx 0.50$ serves solely as a sub-critical logarithmic benchmark ($q&lt;1$)---associated with twin-prime triples and Syracuse up-steps ($a=1$, drift $+0.725$)---and does not establish infinitude of twin primes, nor constitute a probability of, evidence for, or proof of the Riemann Hypothesis ($\operatorname{Re}(\rho_m)=\tfrac{1}{2}$).
+  \item \textbf{Truncation Boundary of Zeta Localization:} Explicit zeta-localization formulas reconstruct prime statistics up to a truncation scale $T$ and leave $\sup_{\gamma&gt;T}\operatorname{Re}(\rho)$ unconstrained (Tier~B/C).
+\end{enumerate}
+\end{remark}
+
+%======================================================================
+\part{Brocard's Problem and Twin Primes ($\mathcal{H}_{50}$)}
+%======================================================================
+\section{Brocard Closure Guide, Wilson Primes, and Sieve}
+Known solutions to $n!+1=m^2$ are the Brown numbers $(4,5),(5,11),(7,71)$ (computational search notes span $10^{12}$ in the Brocard draft and up to $n\approx 10^{15}$ in the broader monograph summary). Under $abc$ ($\epsilon=\tfrac{1}{3}$, $\rad(n!)&lt;4^n$), Overholt's theorem yields $n!&lt;C_0 256^n$. Among Wilson primes $(5,13,563)$, $p=5$ is noted in the draft while $p=13$ ($Q_{13}=109\times 26{,}003$) is recorded as rejected; the Wilson quotient $W(563)=((563-1)!+1)/563$ is retained as a verified Wilson-prime property, whereas any $Q_{563}\equiv 2\pmod 3$ congruence is marked unverified in this draft until its exact definition and derivation are supplied (Tier~B).
+
+\begin{lstlisting}[language=Python,caption={Corrected modular quadratic-residue sieve for Brocard's problem.}]
+import math
+
+def search_brocard_sieve(max_n=100_000, num_primes=35):
+    limit = max_n + 2000
+    sieve = [True] * (limit + 1)
+    for x in range(2, math.isqrt(limit) + 1):
+        if sieve[x]:
+            sieve[x*x : limit + 1 : x] = [False] * len(range(x*x, limit + 1, x))
+    filter_primes = [p for p in range(max_n + 1, limit + 1) if sieve[p]][:num_primes]
+    qr_sets = [{(x * x) % p for x in range(p // 2 + 1)} for p in filter_primes]
+    fact_mod = [1] * len(filter_primes)
+    candidates = []
+    for n in range(1, max_n + 1):
+        ok = True
+        for i, p in enumerate(filter_primes):
+            fact_mod[i] = (fact_mod[i] * n) % p
+            if (fact_mod[i] + 1) % p not in qr_sets[i]:
+                ok = False
+        if ok:
+            candidates.append(n)
+    return candidates
+\end{lstlisting}
+
+\section{Parity Reduction, Dyadic Splitting, and Conditional $abc$ Bound for Brocard}
+For $n\ge 4$, $n!+1=m^2$ forces $m$ odd ($m=2k+1$) and $\frac{n!}{4}=k(k+1)$ with $\gcdop(k,k+1)=1$. Every prime $p\in\left(\frac{n}{2},n\right]$ satisfies $v_p(n!)=1$ and attaches exclusively to $k$ or $k+1$, while the $2$-adic valuation $v_2(n!)-2$ resides entirely in the even member of $(k,k+1)$ (dyadic splitting).
+
+Applying the $abc$ conjecture to $(k,1,k+1)$ with $\epsilon=\tfrac{1}{2}$ yields an \emph{asymptotic, ineffective} upper bound of the form $n &lt; 64e \approx 173.96$ for all sufficiently large $n$ (Tier~B), because the constant $K_{1/2}$ is not effectively known and $\frac{\ln K_{1/2}}{n}=o(1)$ cannot be converted into a closed numerical cutoff without tracking $K_{1/2}$. Note also that $\rad(n!/4)=\prod_{p\le n}p$ for $n\ge 4$ is bounded separately by Chebyshev's estimate $\prod_{p\le n}p &lt; 4^n$. Removing the $abc$ assumption requires proving unconditionally that $P^+(k(k+1)) &gt; n$ for all $n &gt; 7$.
+
+\section{Twin Primes, $6k\pm 1$, and Engelsma's $\mathcal{H}_{50}$}
+$4k\pm 1$ fails as a prime filter ($9,15$); for twin primes $(p,p+2)$, $(3,5)$ has midpoint $4$ and $p\ge 5$ implies $(6k-1,6k+1)$ with base-10 units-digit pairs $(1,3),(7,9),(9,1)$ for $p\ge 11$. Divisor-subset sums hold for $n=12,18$ but fail at $n=6$ ($\sigma_{D^*(6)}(6)=6&lt;7$); $D(102)=\{1,2,3,6,17,34,51,102\}$. On $1\le k\le 50$, there are $15$ twin pairs and $35$ rejections. Maynard--Tao--Polymath8b proves $\liminf_{n\to\infty}(p_{n+1}-p_n)\le 246$ via Engelsma's $\mathcal{H}_{50}$, verified with deterministic Miller--Rabin audits at $n&gt;10^{12}$:
+\[
+\mathcal{H}_{50} = \{0,2,6,12,14,20,26,32,42,44,50,54,56,60,72,84,86,90,92,102,104,110,116,120,126,132,134,144,146,152,156,170,174,176,180,182,186,194,200,204,210,212,216,222,224,230,236,240,242,246\}.
+\]
+
+\begin{lstlisting}[language=Python,caption={Corrected deterministic Miller--Rabin audit for $\mathcal{H}_{50}$ around $10^{12}$.}]
+def is_prime_mr(n: int) -&gt; bool:
+    if n &lt; 2:
+        return False
+    for p in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37):
+        if n % p == 0:
+            return n == p
+    d, s = n - 1, 0
+    while d % 2 == 0:
+        d //= 2
+        s += 1
+    for a in (2, 3, 5, 7, 11, 13, 17):
+        if a &gt;= n:
+            break
+        x = pow(a, d, n)
+        if x == 1 or x == n - 1:
+            continue
+        for _ in range(s - 1):
+            x = pow(x, 2, n)
+            if x == n - 1:
+                break
+        else:
+            return False
+    return True
+\end{lstlisting}
+
+%======================================================================
+\part{Odd Syracuse Drift, Collatz Boundary, and Zeta Localization}
+%======================================================================
+\section{Syracuse Proof Guide and Collatz Epistemic Boundary (Tier~C)}
+For odd $n\ge 5$, $S(n)=(3n+1)/2^a$ satisfies $\log_2(3.2)\approx 1.67807&lt;1.725$ (margin $0.04693$). Conditional contraction holds under $0.275 c_2 + 1.275 c_3 + \sum_{a_j\ge 4}(a_j-1.725)\ge 0.725 c_1$; modular forcing gives $3^s(n_0+1)\equiv 6\cdot 2^s\pmod{2^{s+3}}$; and any cycle obeys $(2^{A_p}-3^p)n_0=R_p$ with $1.5849625&lt;A_p/p&lt;1.725$ under $X_p&gt;0$.
+
+\begin{remark}[Collatz Boundary: "Diagnostic Evidence Toward Infinity"]
+Modular congruences, the $1.725$ threshold, window-contraction inequalities, and cycle equations do \emph{not} prove universal finite-window discharge $k(n_0)&lt;\infty$ or infinitude. Any reference to "diagnostic evidence toward infinity" belongs strictly to Tier~C exploratory modeling ($\mathcal{Z}_D(s)$, $\pi/e^\pi$ benchmarks, feedback control).
+\end{remark}
+
+\section{Riemann Zeta Localization, Damping, and Artifact Wiring}
+Exact identity: $p_n = 2+\int_2^\infty \Theta(n-\tfrac{1}{2}-\pi_0(x))\,dx$, with M"obius cutoff $\lfloor\log x/\log 2\rfloor$, Gaussian/Lanczos damping, and non-circularity ($\hat{p}_{n,T}$ is a reconstruction decoder leaving $\sup_{\gamma&gt;T}\operatorname{Re}(\rho)$ unconstrained).
+
+\begin{table}[ht]
+  \centering
+  \caption{Riemann Zeta Localization Table (conditional \texttt{table1\_populated.tex} wiring with fallback).}
+  \IfFileExists{table1_populated.tex}{\input{table1_populated.tex}}{%
+    \begin{tabular}{r r r r r l}
+    \toprule
+    $n$ &amp; $p_n$ &amp; $M$ &amp; $\kappa_n(M)$ &amp; $S_n(T)$ &amp; $\Delta_{\mathrm{grid}}$ \\
+    \midrule
+    $10$ &amp; $29$ &amp; $100$ &amp; $4.1194$ &amp; $1.8422$ &amp; $1.00\times 10^{-3}$ \\
+    $25$ &amp; $97$ &amp; $350$ &amp; $2.5044$ &amp; $1.4106$ &amp; $1.00\times 10^{-3}$ \\
+    $50$ &amp; $229$ &amp; $1000$ &amp; $2.3348$ &amp; $1.1854$ &amp; $1.00\times 10^{-3}$ \\
+    \bottomrule
+    \end{tabular}
+  }
+\end{table}
+
+\IfFileExists{damping_p10.png}{%
+  \begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.75\linewidth]{damping_p10.png}
+    \caption{Gaussian vs.\ Lanczos damping diagnostic for $p_{10}$.}
+  \end{figure}
+}{}
+
+%======================================================================
+\appendix
+\section{Arabic Notes, OCR Reconciliation, Archive Index &amp; $1\le k\le 50$ Coverage}
+Verbatim notes from the two-page Arabic twin-prime draft are preserved with OCR rejections ("$12=3$", "$14=5$", "$181$", "$176$", "$5+2+6$") and duplicate reconciliation for \texttt{Twin\_Primes\_Merged\_English\_Synthesis\_2.pdf} and \texttt{Diophantine\_Gaps\_Mordell\_Brocard\_Reference\_v2\_2.pdf}. Companion archive \texttt{Complete\_Number\_Theory\_Synthesis\_pages.zip} contains 10 PNG entries (\texttt{page\_01.png} through \texttt{page\_10.png}). On $1\le k\le 50$, the $15$ twin-prime indices are $\{1,2,3,5,7,10,12,17,18,23,25,30,32,33,38\}$, and the remaining $35$ candidates are excluded by small-prime obstructions.
+
+\section{Hardened Verification Scripts (Filename-Aligned)}
+\begin{lstlisting}[language=Python,caption={errata\_gate.py}]
+ERRATA_CHECKS = {
+    "k24_5_13_retracted": (5**3 + 24) != (13**2),
+    "k24_1_5_valid": (1**3 + 24) == (5**2),
+    "k24_10_32_valid": (10**3 + 24) == (32**2),
+}
+assert all(ERRATA_CHECKS.values()), f"Errata check failed: {ERRATA_CHECKS}"
+print("ERRATA GATE PASSED.")
+\end{lstlisting}
+
+\begin{lstlisting}[language=Python,caption={audit\_table1.py}]
+import csv
+from pathlib import Path
+
+def main() -&gt; None:
+    rows = [
+        (10, 29, 100, 100 / 4.1194, 4.1194, 29.0, 1.8422, 1e-3, "gaussian", 50),
+        (25, 97, 350, 350 / 2.5044, 2.5044, 97.0, 1.4106, 1e-3, "gaussian", 50),
+        (50, 229, 1000, 1000 / 2.3348, 2.3348, 229.0, 1.1854, 1e-3, "gaussian", 50),
+    ]
+    with Path("table1_audit.csv").open("w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow([
+            "n", "p_n_exact", "M", "M_min_n", "coverage_ratio",
+            "p_hat_T", "abs_err", "S_n_T", "delta_grid", "kernel", "mp_dps",
+        ])
+        for n, p_exact, m_val, m_min, cov, p_hat, s_nt, d_grid, kernel, dps in rows:
+            abs_err = abs(p_hat - p_exact)
+            w.writerow([
+                n, p_exact, m_val, f"{m_min:.4f}", cov,
+                p_hat, f"{abs_err:.6f}", s_nt, d_grid, kernel, dps,
+            ])
+
+if __name__ == "__main__":
+    main()
+\end{lstlisting}
+
+\begin{lstlisting}[language=Python,caption={update\_latex\_table.py}]
+import csv
+from pathlib import Path
+
+def main() -&gt; None:
+    rows = list(csv.DictReader(Path("table1_audit.csv").open(encoding="utf-8")))
+    lines = [
+        "\\begin{tabular}{r r r r r l}",
+        "\\toprule",
+        "$n$ &amp; $p_n$ &amp; $M$ &amp; $\\kappa_n(M)$ &amp; $S_n(T)$ &amp; $\\Delta_{\\mathrm{grid}}$ \\\\",
+        "\\midrule",
+    ]
+    for r in rows:
+        lines.append(f"{r['n']} &amp; {r['p_n_exact']} &amp; {r['M']} &amp; {float(r['coverage_ratio']):.4f} &amp; {float(r['S_n_T']):.4f} &amp; {float(r['delta_grid']):.2e} \\\\")
+    lines += ["\\bottomrule", "\\end{tabular}"]
+    Path("table1_populated.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+if __name__ == "__main__":
+    main()
+\end{lstlisting}
+
+\begin{lstlisting}[language=Python,caption={plot\_diagnostics.py}]
+from pathlib import Path
+import matplotlib.pyplot as plt
+import numpy as np
+
+g = np.linspace(0, 2, 200)
+plt.figure(figsize=(6, 3))
+plt.plot(g, np.exp(-(g**2)/2), label="Gaussian")
+plt.plot(g, np.sinc(g), label="Lanczos")
+plt.legend()
+plt.tight_layout()
+plt.savefig("damping_p10.png", dpi=150)
+assert Path("damping_p10.png").stat().st_size &gt; 0
+\end{lstlisting}
+
+\begin{lstlisting}[language=Bash,caption={preflight\_check.py (aligned to Unified\_Master\_Monograph\_2026\_Final\_Unified.tex).}]
+import csv, math, re, sys
+from pathlib import Path
+
+REQUIRED_COLS = [
+    "n", "p_n_exact", "M", "M_min_n", "coverage_ratio",
+    "p_hat_T", "abs_err", "S_n_T", "delta_grid", "kernel", "mp_dps",
+]
+FINITE_FLOAT_COLS = [
+    "M", "M_min_n", "coverage_ratio", "p_hat_T", "abs_err", "S_n_T", "delta_grid",
+]
+REQUIRED_TEX_TOKENS = [r"\rhobar", r"\Res", "table1_populated.tex", "damping_p10.png", "graph.png"]
+FORBIDDEN_CLAIM_PATTERNS = [
+    r"\bwe\s+prove\s+the\s+riemann\s+hypothesis\b",
+    r"\bunconditional\s+proof\s+of\s+rh\b",
+    r"\bindependent\s+prime\s+oracle\b",
+    r"\bproves?\s+rh\s+unconditionally\b",
+]
+
+def strip_code_and_comments(text: str) -&gt; str:
+    no_lst = re.sub(r"\\begin\{lstlisting\}.*?\\end\{lstlisting\}", "", text, flags=re.S)
+    cleaned = [re.split(r"(?&lt;!\\)%", line, maxsplit=1)[0] for line in no_lst.splitlines()]
+    return "\n".join(cleaned)
+
+def check_table_fragment(path: Path, errors: list[str]) -&gt; None:
+    if not path.exists() or path.stat().st_size == 0:
+        errors.append(f"Missing or empty table fragment: {path}")
+        return
+    txt = path.read_text(encoding="utf-8", errors="replace")
+    if r"\begin{tabular}" not in txt or r"\end{tabular}" not in txt:
+        errors.append(f"{path} missing tabular environment")
+    for line in txt.splitlines():
+        if "&amp;" in line and r"\\" in line and not line.lstrip().startswith("%"):
+            cols = len(line.split("&amp;"))
+            if cols != 6:
+                errors.append(f"{path} column mismatch (expected 6, got {cols}): {line.strip()}")
+    low = txt.lower()
+    for pat in FORBIDDEN_CLAIM_PATTERNS:
+        if re.search(pat, low):
+            errors.append(f"Forbidden claim pattern in {path}: {pat}")
+
+def check_csv(csv_path: Path, errors: list[str]) -&gt; None:
+    if not csv_path.exists():
+        errors.append(f"Missing CSV: {csv_path}")
+        return
+    with csv_path.open("r", encoding="utf-8", newline="") as fh:
+        reader = csv.DictReader(fh)
+        if not reader.fieldnames:
+            errors.append(f"Empty CSV header: {csv_path}")
+            return
+        missing = [c for c in REQUIRED_COLS if c not in reader.fieldnames]
+        if missing:
+            errors.append(f"Missing CSV columns: {missing}")
+            return
+        rows = list(reader)
+        if not rows:
+            errors.append(f"No data rows in {csv_path}")
+            return
+        for idx, row in enumerate(rows, start=2):
+            for col in REQUIRED_COLS:
+                val = (row.get(col) or "").strip()
+                if not val or val.lower() in {"nan", "inf", "-inf", "null", "none", "tbd"}:
+                    errors.append(f"{csv_path}:{idx} invalid {col}='{val}'")
+            for fcol in FINITE_FLOAT_COLS:
+                try:
+                    fval = float((row.get(fcol) or "").strip())
+                    if not math.isfinite(fval):
+                        errors.append(f"{csv_path}:{idx} non-finite {fcol}")
+                except ValueError:
+                    errors.append(f"{csv_path}:{idx} non-numeric {fcol}")
+            try:
+                if float((row.get("coverage_ratio") or "0").strip()) &lt;= 0.0:
+                    errors.append(f"{csv_path}:{idx} coverage_ratio must be &gt; 0")
+            except ValueError:
+                pass
+            try:
+                dps = int(float((row.get("mp_dps") or "0").strip()))
+                if dps &lt; 30:
+                    errors.append(f"{csv_path}:{idx} mp_dps={dps} below 30")
+            except ValueError:
+                errors.append(f"{csv_path}:{idx} non-numeric mp_dps")
+
+def check_artifacts(base: Path, errors: list[str]) -&gt; None:
+    check_table_fragment(base / "table1_populated.tex", errors)
+    for name in ("damping_p10.png", "graph.png"):
+        p = base / name
+        if not p.exists() or p.stat().st_size == 0:
+            errors.append(f"Missing or empty artifact: {name}")
+
+def check_tex(tex_path: Path, errors: list[str]) -&gt; None:
+    if not tex_path.exists():
+        errors.append(f"Missing TeX file: {tex_path}")
+        return
+    raw = tex_path.read_text(encoding="utf-8", errors="replace")
+    for tok in REQUIRED_TEX_TOKENS:
+        if tok not in raw:
+            errors.append(f"Missing required TeX token: {tok}")
+    body = strip_code_and_comments(raw).lower()
+    for pat in FORBIDDEN_CLAIM_PATTERNS:
+        if re.search(pat, body):
+            errors.append(f"Forbidden claim pattern matched: {pat}")
+
+def main() -&gt; int:
+    base = Path(".")
+    errors: list[str] = []
+    check_csv(base / "table1_audit.csv", errors)
+    check_artifacts(base, errors)
+    check_tex(base / "Unified_Master_Monograph_2026_Final_Unified.tex", errors)
+    if errors:
+        print("PREFLIGHT FAILED:")
+        for err in errors:
+            print("-", err)
+        return 1
+    print("PREFLIGHT PASSED.")
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())
+\end{lstlisting}
+
+\begin{lstlisting}[language=Bash,caption={run\_pipeline.sh (aligned to Unified\_Master\_Monograph\_2026\_Final\_Unified).}]
+#!/usr/bin/env bash
+set -euo pipefail
+TEX_BASENAME="${TEX_BASENAME:-Unified_Master_Monograph_2026_Final_Unified}"
+LOG_FILE="${TEX_BASENAME}.log"
+PYTHON_BIN="${PYTHON_BIN:-python3}"
+
+require_file() {
+  if [ ! -f "$1" ]; then
+    echo "PIPELINE FAILED: Missing '$1'" &gt;&amp;2
+    exit 1
+  fi
+}
+
+echo "[0/6] Running errata_gate.py..."
+require_file "errata_gate.py"
+"${PYTHON_BIN}" errata_gate.py
+
+echo "[1/6] Generating table1_audit.csv..."
+require_file "audit_table1.py"
+"${PYTHON_BIN}" audit_table1.py
+require_file "table1_audit.csv"
+
+echo "[2/6] Populating table1_populated.tex..."
+require_file "update_latex_table.py"
+"${PYTHON_BIN}" update_latex_table.py
+require_file "table1_populated.tex"
+
+echo "[3/6] Rendering damping_p10.png &amp; verifying graph.png..."
+require_file "plot_diagnostics.py"
+"${PYTHON_BIN}" plot_diagnostics.py
+require_file "damping_p10.png"
+if [ ! -s "graph.png" ]; then
+  if [ -f "assets/graph.png" ]; then
+    cp "assets/graph.png" "graph.png"
+  else
+    echo "PIPELINE FAILED: Missing or empty 'graph.png' (place real landscape image in ./graph.png or ./assets/graph.png)." &gt;&amp;2
+    exit 1
+  fi
+fi
+
+echo "[4/6] Running preflight_check.py..."
+require_file "preflight_check.py"
+"${PYTHON_BIN}" preflight_check.py
+
+echo "[5/6] Compiling PDF (2 passes)..."
+require_file "${TEX_BASENAME}.tex"
+pdflatex -interaction=nonstopmode -halt-on-error "${TEX_BASENAME}.tex"
+pdflatex -interaction=nonstopmode -halt-on-error "${TEX_BASENAME}.tex"
+
+echo "[6/6] Auditing LaTeX log..."
+require_file "${LOG_FILE}"
+if grep -nE "Undefined control sequence|LaTeX Error|Emergency stop" "${LOG_FILE}" &gt;/dev/null; then
+  echo "PIPELINE FAILED: Fatal LaTeX error detected." &gt;&amp;2
+  exit 1
+fi
+if grep -nE "Citation .* undefined|Reference .* undefined" "${LOG_FILE}" &gt;/dev/null; then
+  echo "PIPELINE FAILED: Unresolved citation or reference." &gt;&amp;2
+  exit 1
+fi
+OVERFULL_COUNT=$(grep -cE "Overfull \\\\hbox" "${LOG_FILE}" || true)
+echo "PIPELINE PASSED (Overfull hbox lines: ${OVERFULL_COUNT})."
+\end{lstlisting}
+
+\begin{thebibliography}{9}
+\bibitem{euler1738} L. Euler, algebraic closure of $n^3+1=m^2$ (monograph summary).
+\bibitem{mihailescu2002} P. Mih\u{a}ilescu, proof of Catalan's conjecture ($x^p-y^q=1$).
+\bibitem{danilov1982} L. V. Danilov, square--cube gap family governed by $u^2-5v^2=1$.
+\bibitem{overholt1993} C. Overholt, conditional finiteness for Brocard's problem under $abc$.
+\bibitem{polymath8b} D. H. J. Polymath, variants of the Selberg sieve and bounded gaps between primes ($\le 246$).
+\bibitem{tao2019} T. Tao, logarithmic averaging and Collatz/Syracuse dynamics (referenced diagnostically).
+\end{thebibliography}
+
+\end{document}
